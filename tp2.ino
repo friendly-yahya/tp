@@ -83,7 +83,6 @@ void loop() {
     lcd.setCursor(0, 0);        // row 0, column 0 → top left
     lcd.print("No Car Detected");
     gateServo.write(GATE_CLOSED);
-    Serial.println("No Car Detected");
 
   }
 
@@ -94,7 +93,6 @@ void loop() {
 
     lcd.setCursor(0, 0);
     lcd.print("Car Detected");
-    Serial.println("Car Detected");
 
     // Convert to booleans — easier to read than LOW/HIGH
     // true  = slot is free
@@ -113,17 +111,14 @@ void loop() {
       if (slot1Free && slot2Free) {
         // Both slots empty
         lcd.print("S1 & S2 Free");
-        Serial.println("S1 & S2 Free");
 
       } else if (slot1Free) {
         // Only slot 1 is empty
         lcd.print("Slot1 Free");
-        Serial.println("Slot1 Free");
 
       } else {
         // Only slot 2 is empty
         lcd.print("Slot2 Free");
-        Serial.println("Slot2 Free");
       }
 
     }
@@ -133,7 +128,6 @@ void loop() {
       gateServo.write(GATE_CLOSED); // keep barrier down
       lcd.setCursor(0, 1);
       lcd.print("Parking Full");
-      Serial.println("Parking Full");
     }
   }
 
